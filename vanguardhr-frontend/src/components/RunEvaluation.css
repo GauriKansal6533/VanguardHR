@@ -1,0 +1,28 @@
+.run-eval {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+}
+
+.run-eval-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.run-eval-controls { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.run-eval select {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text);
+  min-width: 220px;
+}
+
+.run-eval-message { margin-top: 12px; margin-bottom: 0; }

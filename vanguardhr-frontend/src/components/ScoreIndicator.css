@@ -1,0 +1,37 @@
+.score-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 90px;
+}
+
+.score-number {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-heading);
+  line-height: 1;
+}
+
+.score-rule {
+  position: relative;
+  height: 2px;
+  background-color: var(--color-border);
+}
+
+.score-rule-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+.score-marker {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  transform: translateX(-50%);
+}

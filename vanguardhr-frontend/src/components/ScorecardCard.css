@@ -1,0 +1,19 @@
+.rating-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.rating-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 6px; }
+.rating-value { font-family: var(--font-heading); font-size: 28px; font-weight: 600; color: var(--color-heading); margin-bottom: 8px; }
+.rating-value span { font-size: 14px; font-weight: 400; color: var(--color-text-muted); }
+
+.score-summary { font-size: 14px; line-height: 1.6; margin-bottom: 14px; }
+
+.score-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 14px 0 8px;
+}
+
+.score-list { list-style: none; }
+.score-list li { padding: 8px 0; border-top: 1px solid var(--color-border); font-size: 13px; line-height: 1.5; }
+.score-list li:first-child { border-top: none; padding-top: 0; }
+.score-note { font-size: 12px; line-height: 1.5; color: var(--color-text-muted); margin-top: 12px; }

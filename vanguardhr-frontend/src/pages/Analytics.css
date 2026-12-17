@@ -1,0 +1,55 @@
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.span-2 { grid-column: span 2; }
+
+.chart-card {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  min-width: 0;
+}
+
+.chart-title { font-family: var(--font-heading); font-size: 18px; font-weight: 600; color: var(--color-heading); }
+.chart-note { font-size: 12px; line-height: 1.5; color: var(--color-text-muted); margin: 6px 0 16px; }
+.chart-empty { font-size: 13px; color: var(--color-text-muted); padding: 40px 0; text-align: center; }
+
+.heatmap-scroll { overflow-x: auto; }
+.heatmap { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 720px; }
+
+.heatmap th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 6px 4px;
+}
+
+.heatmap th:first-child,
+.heatmap tbody th { text-align: left; color: var(--color-heading); font-size: 13px; letter-spacing: 0; min-width: 150px; }
+
+.heat-sub { display: block; font-size: 11px; font-weight: 400; color: var(--color-text-muted); }
+
+.heat-cell {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-heading);
+  padding: 12px 4px;
+  border-radius: 8px;
+}
+
+.heat-na { text-align: center; color: var(--color-border); font-size: 12px; padding: 12px 4px; }
+
+@media (max-width: 1100px) {
+  .analytics-grid { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+}

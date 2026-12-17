@@ -1,0 +1,13 @@
+package com.gauri.vanguard_hr.model;
+
+public enum ActivityType {
+    EVALUATED,
+    STAGE_CHANGED,
+    NOTES_UPDATED,
+    QUESTIONS_GENERATED,
+    QUESTIONS_FAILED,
+    INSIGHTS_GENERATED,
+    INSIGHTS_FAILED,
+    SCORECARD_GENERATED,
+    SCORECARD_FAILED
+}

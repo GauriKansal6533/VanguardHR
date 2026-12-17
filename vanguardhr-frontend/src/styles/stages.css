@@ -1,0 +1,23 @@
+.status-applied { color: var(--color-text-muted); border-color: var(--color-text-muted); }
+.status-screening { color: var(--color-warning); border-color: var(--color-warning); }
+.status-interviewing { color: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+.status-offered { color: var(--color-on-mint); border-color: var(--color-accent); background-color: var(--color-mint); }
+.status-hired { color: var(--color-on-accent); border-color: var(--color-accent-strong); background-color: var(--color-accent-strong); }
+
+.detail-notes .status-options { flex-wrap: wrap; }
+.detail-notes .status-option { flex: 1 1 30%; }
+
+.drawer label.drawer-label { display: block; }
+
+.drawer select {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 10px 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+.drawer select:focus { outline: none; border-color: var(--color-accent); box-shadow: var(--glow-soft); }

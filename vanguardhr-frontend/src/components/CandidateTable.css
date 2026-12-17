@@ -1,0 +1,44 @@
+.candidate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.candidate-table th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.candidate-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.candidate-table tbody tr {
+  cursor: pointer;
+}
+
+.candidate-table tbody tr:hover {
+  background-color: var(--color-hover);
+}
+
+.candidate-table tbody tr.selected {
+  background-color: var(--color-mint);
+}
+
+.status-tag {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid;
+}
+
+.status-pending { color: var(--color-warning); border-color: var(--color-warning); }
+.status-shortlisted { color: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+.status-rejected { color: var(--color-danger); border-color: var(--color-danger); }

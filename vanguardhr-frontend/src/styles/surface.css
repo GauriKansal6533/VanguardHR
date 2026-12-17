@@ -1,0 +1,201 @@
+/* Design System v3: rounded cards, soft glow, glass panels.
+   Every rule is prefixed with :root so it wins over the component CSS regardless of load order. */
+
+:root {
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(15, 23, 42, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+  --glow-soft: 0 0 0 1px rgba(5, 150, 105, 0.22), 0 6px 24px rgba(5, 150, 105, 0.12);
+  --glow-strong: 0 0 0 1px rgba(5, 150, 105, 0.6), 0 0 30px rgba(5, 150, 105, 0.3);
+  --page-ambient: radial-gradient(900px 420px at 85% -10%, rgba(5, 150, 105, 0.09), transparent 70%);
+}
+
+:root[data-theme='dark'] {
+  --glass-bg: rgba(30, 41, 59, 0.62);
+  --glass-bg-strong: rgba(30, 41, 59, 0.92);
+  --glass-border: rgba(148, 163, 184, 0.16);
+
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.4), 0 12px 32px rgba(2, 6, 23, 0.35);
+  --glow-soft: 0 0 0 1px rgba(16, 185, 129, 0.24), 0 6px 28px rgba(16, 185, 129, 0.12);
+  --glow-strong: 0 0 0 1px rgba(16, 185, 129, 0.65), 0 0 34px rgba(16, 185, 129, 0.35);
+  --page-ambient: radial-gradient(900px 480px at 85% -10%, rgba(16, 185, 129, 0.13), transparent 70%);
+}
+
+/* Page */
+:root body {
+  background-image: var(--page-ambient);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Glass surfaces */
+:root .form-panel,
+:root .run-eval,
+:root .room-card,
+:root .room-panel {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:root .stat-row {
+  border-color: var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+:root .stat-card {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+:root .drawer {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Tables become rounded glass cards */
+:root .candidate-table,
+:root .data-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+:root .candidate-table tbody tr:last-child td,
+:root .data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+:root .candidate-table thead th:first-child,
+:root .data-table thead th:first-child { border-top-left-radius: var(--radius-lg); }
+:root .candidate-table thead th:last-child,
+:root .data-table thead th:last-child { border-top-right-radius: var(--radius-lg); }
+:root .candidate-table tbody tr:last-child td:first-child,
+:root .data-table tbody tr:last-child td:first-child { border-bottom-left-radius: var(--radius-lg); }
+:root .candidate-table tbody tr:last-child td:last-child,
+:root .data-table tbody tr:last-child td:last-child { border-bottom-right-radius: var(--radius-lg); }
+
+/* Row colours move from the row to its cells so the rounded corners stay clean */
+:root .candidate-table tbody tr:hover,
+:root .candidate-table tbody tr.selected { background-color: transparent; }
+:root .candidate-table tbody tr:hover td { background-color: var(--color-hover); }
+:root .candidate-table tbody tr.selected td { background-color: var(--color-mint); }
+
+/* Controls */
+:root .btn,
+:root .btn-small,
+:root .drawer-close,
+:root .drawer-save,
+:root .status-option,
+:root .sidebar-logout,
+:root .form-error,
+:root .run-eval-message,
+:root .upload-row .btn {
+  border-radius: var(--radius-sm);
+}
+
+:root .form-field input,
+:root .form-field textarea,
+:root .run-eval select,
+:root .room-select,
+:root .room-notes textarea,
+:root .drawer textarea {
+  border-radius: var(--radius-sm);
+}
+
+:root .form-field input:focus,
+:root .form-field textarea:focus,
+:root .room-notes textarea:focus,
+:root .drawer textarea:focus {
+  box-shadow: var(--glow-soft);
+}
+
+:root .btn-primary:hover:not(:disabled),
+:root .drawer-save:hover {
+  box-shadow: var(--glow-soft);
+}
+
+/* Segmented light and dark switch */
+:root .theme-switch button:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+:root .theme-switch button:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* Sidebar */
+:root .sidebar-link { border-radius: var(--radius-sm); }
+:root .sidebar-link.active { box-shadow: var(--glow-soft); }
+:root .sidebar-link:hover:not(.active) { background-color: rgba(148, 163, 184, 0.14); }
+
+/* Chips and tags become pills */
+:root .skill-chip,
+:root .status-tag,
+:root .room-badge {
+  border-radius: var(--radius-pill);
+}
+
+/* Score indicator */
+:root .score-rule,
+:root .score-rule-fill { border-radius: var(--radius-pill); }
+:root .score-marker { border-radius: 50%; }
+
+/* Interview room */
+:root .waveform-canvas { border-radius: var(--radius-md); }
+:root .room-monogram { border-radius: var(--radius-md); }
+:root .room-card.speaking { box-shadow: var(--glow-strong); }
+
+/* Motion, only for people who have not asked for reduced motion */
+@keyframes surface-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes surface-slide-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes surface-glow-pulse {
+  0%, 100% { box-shadow: var(--glow-soft); }
+  50% { box-shadow: var(--glow-strong); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root .btn,
+  :root .drawer-close,
+  :root .drawer-save,
+  :root .status-option,
+  :root .sidebar-link,
+  :root .sidebar-logout,
+  :root .theme-switch button,
+  :root .form-field input,
+  :root .form-field textarea,
+  :root .run-eval select,
+  :root .candidate-table tbody td {
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  :root .drawer-overlay { animation: surface-fade-in 0.2s ease-out; }
+  :root .drawer { animation: surface-slide-in 0.25s ease-out; }
+  :root .room-card.speaking { animation: surface-glow-pulse 1.6s ease-in-out infinite; }
+}
