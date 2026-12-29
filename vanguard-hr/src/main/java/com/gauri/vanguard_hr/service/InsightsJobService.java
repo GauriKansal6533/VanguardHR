@@ -57,6 +57,10 @@ public class InsightsJobService {
         for (int attempt = 1; attempt <= MAX_ATTEMPTS && result == null; attempt++) {
             try {
                 result = generationService.generate(input);
+                        } catch (ResumeInjectionBlockedException e) {
+                log.warn("Doorman blocked resume injection for evaluation {}. No retry performed.",
+                        evaluationId);
+                break;
             } catch (Exception e) {
                 log.warn("Insights attempt {} of {} failed for evaluation {}: {}",
                         attempt, MAX_ATTEMPTS, evaluationId, e.getMessage());

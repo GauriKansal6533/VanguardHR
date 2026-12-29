@@ -13,6 +13,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 
 import java.time.LocalDateTime;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
  * Spreads the freshly seeded demo evaluations over the past two months, so charts that depend on time
  * show realistic numbers. It only touches evaluations created in the last ten minutes, never real work.
  */
+@Profile("!prod")
 @Configuration
 public class HistorySeeder {
 

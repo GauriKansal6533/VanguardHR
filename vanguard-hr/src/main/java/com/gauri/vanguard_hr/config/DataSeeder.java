@@ -19,6 +19,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.context.annotation.Profile;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,6 +36,7 @@ import java.util.Set;
  * Demo data. All names and resumes are invented. The questions are ready made samples, so starting the
  * app is instant and uses none of the free AI quota. Evaluations created in the app still use Gemini.
  */
+@Profile("!prod")
 @Configuration
 public class DataSeeder {
 

@@ -1,5 +1,6 @@
 package com.gauri.vanguard_hr.exception;
 
+import com.gauri.vanguard_hr.service.ResumeInjectionBlockedException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,6 +21,18 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(ResumeInjectionBlockedException.class)
+    public ResponseEntity<ApiError> handleResumeInjection(
+            ResumeInjectionBlockedException ex,
+            HttpServletRequest request) {
+        return build(
+                422,
+                "Resume rejected: suspicious instructions were detected. Please review the resume.",
+                request,
+                null
+        );
+    }
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handleApi(ApiException ex, HttpServletRequest request) {

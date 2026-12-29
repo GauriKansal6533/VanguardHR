@@ -1,5 +1,7 @@
 package com.gauri.vanguard_hr.controller;
-
+import com.gauri.vanguard_hr.service.ResumeInjectionDetector;
+import com.gauri.vanguard_hr.service.ResumeSecurityAuditService;
+import com.gauri.vanguard_hr.service.ResumeInjectionBlockedException;
 import com.gauri.vanguard_hr.dto.CandidateDTO;
 import com.gauri.vanguard_hr.exception.NotFoundException;
 import com.gauri.vanguard_hr.model.Candidate;
@@ -24,6 +26,8 @@ public class CandidateController {
     @Autowired private EvaluationRecordRepository evaluationRecordRepository;
     @Autowired private ResumeTextExtractor resumeTextExtractor;
     @Autowired private BlindMasking blindMasking;
+    @Autowired private ResumeInjectionDetector injectionDetector;
+    @Autowired private ResumeSecurityAuditService auditService;
 
     @GetMapping
     public List<CandidateDTO> getAllCandidates() {
@@ -36,20 +40,24 @@ public class CandidateController {
     }
 
     @PostMapping
-    public CandidateDTO createCandidate(@RequestBody CandidateDTO dto) {
-        blindMasking.requireNotBlind("add candidates");
-        Candidate candidate = new Candidate();
-        apply(candidate, dto);
-        return toDTO(candidateRepository.save(candidate));
-    }
+public CandidateDTO createCandidate(@RequestBody CandidateDTO dto) {
+    blindMasking.requireNotBlind("add candidates");
+    validateResumeSecurity(dto.getResumeText());
 
-    @PutMapping("/{id}")
-    public CandidateDTO updateCandidate(@PathVariable Long id, @RequestBody CandidateDTO dto) {
-        blindMasking.requireNotBlind("edit candidates");
-        Candidate candidate = findOrThrow(id);
-        apply(candidate, dto);
-        return toDTO(candidateRepository.save(candidate));
-    }
+    Candidate candidate = new Candidate();
+    apply(candidate, dto);
+    return toDTO(candidateRepository.save(candidate));
+}
+
+   @PutMapping("/{id}")
+public CandidateDTO updateCandidate(@PathVariable Long id, @RequestBody CandidateDTO dto) {
+    blindMasking.requireNotBlind("edit candidates");
+    validateResumeSecurity(dto.getResumeText());
+
+    Candidate candidate = findOrThrow(id);
+    apply(candidate, dto);
+    return toDTO(candidateRepository.save(candidate));
+}
 
     @DeleteMapping("/{id}")
     public void deleteCandidate(@PathVariable Long id) {
@@ -67,6 +75,15 @@ public class CandidateController {
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(Map.of("error", e.getMessage()));
         }
     }
+    private void validateResumeSecurity(String resumeText) {
+    List<ResumeInjectionDetector.Finding> findings =
+            injectionDetector.inspect(resumeText);
+
+    if (!findings.isEmpty()) {
+        auditService.recordFindings(findings, "MANUAL_CANDIDATE_SUBMISSION");
+        throw new ResumeInjectionBlockedException();
+    }
+}
 
     private Candidate findOrThrow(Long id) {
         return candidateRepository.findOneById(id)
