@@ -31,31 +31,7 @@ It is built around a multi-tenant architecture, with organization-level data iso
 
 ---
 
-## Product Preview
-
-> Add your actual application screenshots to `docs/assets/` and update the image paths below.
-
-### Dashboard
-
-![VanguardHR Dashboard](docs/assets/dashboard.png)
-
-### Candidate Management
-
-![Candidate Management](docs/assets/candidates.png)
-
-### Candidate Evaluation
-
-![Candidate Evaluation](docs/assets/evaluation.png)
-
-### Recruitment Analytics
-
-![Recruitment Analytics](docs/assets/analytics.png)
-
-### AI Recruitment Assistant
-
-![AI Recruitment Assistant](docs/assets/copilot.png)
-
----
+<!-- Add screenshots here once the image files are committed to docs/assets/ -->
 
 ## Key Features
 
@@ -83,12 +59,16 @@ It is built around a multi-tenant architecture, with organization-level data iso
 - Identify candidate strengths and potential risks.
 - Process AI tasks asynchronously.
 
+- Run practice interviews in an Interview Room with microphone support.
+- Get live follow-up question hints and an AI scorecard from the Live Copilot (speech-to-text in Chrome or Edge).
+
 ### 4. Recruitment Workflow
 - Manage candidate evaluation decisions.
 - Track evaluation status.
 - Use a Kanban-style recruitment workflow.
 - Maintain recruitment activity history.
 - Compare candidates.
+- Demo inbox with sample candidate emails (no real mail server is connected).
 
 ### 5. Recruitment Analytics
 - Hiring funnel insights.
@@ -107,7 +87,7 @@ It is built around a multi-tenant architecture, with organization-level data iso
 ### 7. Real-Time Experience
 - Server-Sent Events (SSE) for notifications.
 - Background processing for AI operations and imports.
-- WebSocket-powered recruitment assistant.
+- WebSocket-powered live interview copilot.
 
 ---
 
@@ -118,8 +98,8 @@ It is built around a multi-tenant architecture, with organization-level data iso
 | Frontend | React, Vite, JavaScript |
 | Backend | Java 21, Spring Boot |
 | Security | Spring Security, JWT |
-| Database | PostgreSQL, Hibernate/JPA |
-| AI Integration | Google Gemini |
+| Database | PostgreSQL (production), H2 (local), Hibernate/JPA |
+| AI Integration | Spring AI, Google Gemini |
 | Resume Processing | Apache PDFBox |
 | Real-Time Communication | SSE, WebSocket |
 | Build Tool | Maven, npm |
@@ -142,7 +122,8 @@ flowchart TD
     E --> H[Background Job Processing]
     H --> I[Google Gemini AI]
     C --> J[SSE Notifications]
-    C --> K[WebSocket Assistant]
+    C --> K[WebSocket Interview Copilot]
+    K --> I
 ```
 
 ### Architecture Highlights
@@ -189,10 +170,11 @@ VanguardHR/
 ### Prerequisites
 
 - Java 21
-- Maven
-- Node.js and npm
+- Node.js (20.19+ or 22.12+) and npm
 - Git
-- PostgreSQL if using a PostgreSQL configuration
+- A Google Gemini API key
+
+No database setup or Maven install is needed: the default profile uses an in-memory H2 database with demo data, and the Maven wrapper is included. Data resets when the backend restarts.
 
 ### 1. Clone the repository
 
@@ -205,58 +187,36 @@ cd VanguardHR
 
 ```bash
 cd vanguard-hr
+export GEMINI_API_KEY=your_gemini_api_key
+export JWT_SECRET=a_random_string_of_at_least_32_characters
+./mvnw spring-boot:run
 ```
 
-Configure the required application properties and environment variables for your local database and AI integration.
+On Windows PowerShell, set variables with `$env:NAME="value"` and run `.\mvnw.cmd spring-boot:run`.
 
-Example environment variables:
-
-```env
-DB_URL=your_database_jdbc_url
-DB_USERNAME=your_database_username
-DB_PASSWORD=your_database_password
-GEMINI_API_KEY=your_gemini_api_key
-JWT_SECRET=your_secure_jwt_secret
-```
-
-Run the backend:
-
-```bash
-mvn spring-boot:run
-```
-
-Backend default local address:
-
-```text
-http://localhost:8080
-```
+The backend runs at `http://localhost:8080`.
 
 ### 3. Start the frontend
 
-Open another terminal:
+In a second terminal, from the repository root:
 
 ```bash
 cd vanguardhr-frontend
+cp .env.example .env
 npm install
-```
-
-Create a `.env` file:
-
-```env
-VITE_API_BASE_URL=http://localhost:8080/api
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Frontend default local address:
+The frontend runs at `http://localhost:5173`.
 
-```text
-http://localhost:5173
+### Running tests
+
+```bash
+cd vanguard-hr
+./mvnw test
 ```
+
+Set `GEMINI_API_KEY` and `JWT_SECRET` first, as above.
 
 ---
 
@@ -272,7 +232,16 @@ http://localhost:5173
 
 **Backend service:** https://vanguardhr.onrender.com
 
-Production secrets and database credentials are configured through deployment environment variables and are not stored in the repository.
+The Docker image runs with the `prod` profile, which needs these environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL connection |
+| `GEMINI_API_KEY` | AI features |
+| `JWT_SECRET` | Token signing (at least 32 characters) |
+| `FRONTEND_URL` | Allowed frontend origin |
+
+The frontend needs `VITE_API_BASE_URL` set to the backend URL ending in `/api`. Secrets are not stored in the repository.
 
 ---
 
