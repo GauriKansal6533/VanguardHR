@@ -31,7 +31,48 @@ It is built around a multi-tenant architecture, with organization-level data iso
 
 ---
 
-<!-- Add screenshots here once the image files are committed to docs/assets/ -->
+## Product Preview
+
+### Dashboard
+
+![Dashboard](docs/assets/dashboard.png)
+
+### Candidate Evaluation
+
+![Candidate Evaluation](docs/assets/evaluation.png)
+
+### Recruitment Pipeline
+
+![Recruitment Pipeline](docs/assets/pipeline.png)
+
+### Candidate Comparison
+
+![Candidate Comparison](docs/assets/compare.png)
+
+### Recruitment Analytics
+
+![Recruitment Analytics](docs/assets/analytics.png)
+
+### Interview Room (Blind Mode)
+
+![Interview Room (Blind Mode)](docs/assets/interview-room.png)
+
+<details>
+<summary><strong>More screenshots</strong></summary>
+
+### Login
+
+![Login](docs/assets/login.png)
+
+### Candidates
+
+![Candidates](docs/assets/candidates.png)
+
+### Job Profiles
+
+![Job Profiles](docs/assets/job-profiles.png)
+
+</details>
 
 ## Key Features
 
@@ -50,7 +91,7 @@ It is built around a multi-tenant architecture, with organization-level data iso
 - Provide a skill-gap summary to support recruiter decisions.
 
 **Matching approach:**
-- Text similarity: 60%
+- Text similarity (TF-IDF cosine): 60%
 - Skill coverage: 40%
 
 ### 3. AI-Assisted Recruitment
@@ -207,7 +248,7 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
+The frontend runs at `http://localhost:5173`. Locally, you can sign in with the seeded demo account `admin` / `admin123`, or `helix` / `helix123` for a separate organization.
 
 ### Running tests
 
